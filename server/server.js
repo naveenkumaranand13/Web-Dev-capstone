@@ -12,9 +12,13 @@ const app = express();
 
 connectDB();
 
+const allowedOrigin = process.env.CLIENT_URL;
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || '*',
+    origin: allowedOrigin || function (origin, callback) {
+      // In development (no CLIENT_URL set), allow all origins
+      callback(null, true);
+    },
     credentials: true,
   })
 );
