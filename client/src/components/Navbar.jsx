@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { Ticket, LogOut, LayoutDashboard, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
@@ -20,21 +20,21 @@ export default function Navbar() {
         </Link>
 
         <nav className="nav-links">
-          <Link to="/" className="nav-link">
+          <NavLink to="/" end className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
             Explore
-          </Link>
+          </NavLink>
 
           {user ? (
             <>
-              <Link to="/my-bookings" className="nav-link">
+              <NavLink to="/my-bookings" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                 My Tickets
-              </Link>
+              </NavLink>
               {user.role === 'organizer' && (
-                <Link to="/organizer" className="nav-link">
+                <NavLink to="/organizer" className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}>
                   <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5 }}>
                     <LayoutDashboard size={16} /> Organizer
                   </span>
-                </Link>
+                </NavLink>
               )}
               <span
                 className="nav-link"

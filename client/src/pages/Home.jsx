@@ -36,7 +36,10 @@ export default function Home() {
     <div>
       <section className="hero">
         <div className="container">
-          <h1>Book Live Events, Movies &amp; Experiences</h1>
+          <div className="hero-eyebrow">Discover what’s happening</div>
+          <h1>
+            Book live events, <span className="highlight">made simple.</span>
+          </h1>
           <p>
             Discover concerts, IMAX screenings, stand-up comedy, sports, and workshops
             happening across India.
